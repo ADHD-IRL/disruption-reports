@@ -54,7 +54,7 @@ title: Home
       <h3><a href="{{ latest.url | relative_url }}">{{ s.title }}</a></h3>
       <p class="story-dek">{{ s.deck }}</p>
       {% if s.terms.size > 0 %}<p class="story-terms"><span>Key terms</span> {{ s.terms | join: " · " }}</p>{% endif %}
-      <p class="cause cause-{{ s.cause_class }}">{{ s.cause }}</p>
+      {% if s.cause != "" %}<p class="cause cause-{{ s.cause_class }}">{{ s.cause }}</p>{% endif %}
     </article>
     {% endfor %}
   </div>
