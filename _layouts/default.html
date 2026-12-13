@@ -13,15 +13,15 @@
   <script>try { var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
 </head>
 {% assign all_days = site.days | sort: "date" | reverse %}
-{% assign latest_day = all_days.first %}
-{% if page.collection == "days" %}{% assign ed_date = page.date %}{% else %}{% assign ed_date = latest_day.date %}{% endif %}
+{% assign latest_day = all_days.first %}{% assign lead_day = all_days.first %}{% for d in all_days %}{% if d.lead != false %}{% assign lead_day = d %}{% break %}{% endif %}{% endfor %}
+{% if page.collection == "days" %}{% assign ed_date = page.date %}{% else %}{% assign ed_date = lead_day.date %}{% endif %}
 <body class="{% if page.collection == 'days' %}is-article{% else %}is-front{% endif %}">
   <a class="skip" href="#main">Skip to content</a>
   <header class="masthead">
     <div class="wrap">
       <div class="topline">
         <span class="tl-date">{{ ed_date | date: "%A, %B %-d, %Y" }}</span>
-        <span class="tl-ed">{% if page.collection == "days" %}{% include kind.html kind=page.kind %}{% else %}{% include kind.html kind=latest_day.kind %}{% endif %}</span>
+        <span class="tl-ed">{% if page.collection == "days" %}{% include kind.html kind=page.kind %}{% else %}{% include kind.html kind=lead_day.kind %}{% endif %}</span>
         <button class="theme-toggle" type="button" aria-label="Switch light or dark">
           <svg class="i-sun" viewBox="0 0 24 24" width="17" height="17"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
           <svg class="i-moon" viewBox="0 0 24 24" width="17" height="17"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>

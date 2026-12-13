@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Turn one exported report (Markdown) into a day page for the site.
 
-Usage: python3 -I add_report.py RAW.md SITE_DIR DATE[-suffix] [--baseline | --kind update] [--time 'HH:MM:SS -0600']
+Usage: python3 -I add_report.py RAW.md SITE_DIR DATE[-suffix] [--baseline | --kind update|evening] [--time 'HH:MM:SS -0600'] [--no-lead]
 
 DATE is YYYY-MM-DD. The page is written to SITE_DIR/_days/DATE.md.
 The report's own H1 becomes the page title and the byline line under it is
@@ -355,6 +355,8 @@ def main():
           f'sections: {len(sections)}',
           f'terms: {n_terms}',
           'stories:' if stories else 'stories: []']
+    if '--no-lead' in argv:
+        fm.insert(4, 'lead: false')
     for s in stories:
         fm.append(f'  - title: {yaml_str(s["title"])}')
         for k in ('section', 'cause', 'cause_class', 'deck'):
