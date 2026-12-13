@@ -4,24 +4,24 @@ layout: default
 {% assign days = site.days | sort: "date" %}
 {% for d in days %}{% if d.url == page.url %}{% assign idx = forloop.index0 %}{% endif %}{% endfor %}
 {% assign prev_i = idx | minus: 1 %}{% assign next_i = idx | plus: 1 %}
-<section class="report-head">
-  <div class="wrap narrow">
-    <a class="back" href="{{ '/' | relative_url }}">&larr; All days</a>
-    <p class="kicker">{{ page.date | date: "%A, %b %-d, %Y" }}{% if page.kind == "baseline" %}<span class="pill">90-day baseline</span>{% else %}<span class="pill">Daily</span>{% endif %}</p>
-    <h1>{{ page.title }}</h1>
-    <div class="facts">
-      {% if page.window != "" %}<span><strong>Window</strong> {{ page.window }}</span>{% endif %}
-      <span><strong>Sources</strong> {{ page.sources }}</span>
-    </div>
-  </div>
-</section>
-<div class="wrap narrow report-wrap">
-  <details class="toc" id="toc"><summary>On this page</summary><ol></ol></details>
-  <article class="report">
+<article class="wrap article">
+  <header class="art-head">
+    <p class="kicker"><span class="kicker-tag">{% if page.kind == "baseline" %}90-day baseline{% else %}Daily edition{% endif %}</span>{% if page.kind == "baseline" %} {{ page.title }}{% endif %}</p>
+    <h1 class="art-hed">{{ page.headline | default: page.title }}</h1>
+    {% if page.deck and page.deck != "" %}<p class="dek">{{ page.deck }}</p>{% endif %}
+    <p class="byline">By the Disruption Desk <span aria-hidden="true">·</span> <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %-d, %Y" }}</time></p>
+    <ul class="art-facts">
+      {% if page.window != "" %}<li><b>Window</b> {{ page.window }}</li>{% endif %}
+      {% if page.stories.size > 0 %}<li><b>Top stories</b> {{ page.stories.size }}</li>{% endif %}
+      <li><b>Sources</b> {{ page.sources }}</li>
+    </ul>
+  </header>
+  <details class="toc" id="toc"><summary>In this edition</summary><ol></ol></details>
+  <div class="report">
     {{ content }}
-  </article>
-  <nav class="pager" aria-label="Other days">
-    {% if idx > 0 %}{% assign p = days[prev_i] %}<a class="pg prev" href="{{ p.url | relative_url }}"><small>&larr; Earlier</small>{{ p.date | date: "%a %b %-d" }}</a>{% else %}<span></span>{% endif %}
-    {% if next_i < days.size %}{% assign n = days[next_i] %}<a class="pg next" href="{{ n.url | relative_url }}"><small>Later &rarr;</small>{{ n.date | date: "%a %b %-d" }}</a>{% endif %}
+  </div>
+  <nav class="pager" aria-label="Other editions">
+    {% if idx > 0 %}{% assign p = days[prev_i] %}<a class="pg prev" href="{{ p.url | relative_url }}"><small>&larr; Earlier edition</small><span>{{ p.date | date: "%a, %b %-d" }}</span><em>{{ p.headline | default: p.title }}</em></a>{% else %}<span></span>{% endif %}
+    {% if next_i < days.size %}{% assign n = days[next_i] %}<a class="pg next" href="{{ n.url | relative_url }}"><small>Later edition &rarr;</small><span>{{ n.date | date: "%a, %b %-d" }}</span><em>{{ n.headline | default: n.title }}</em></a>{% endif %}
   </nav>
-</div>
+</article>

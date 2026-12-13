@@ -53,6 +53,12 @@
   var srcHead = null;
   heads.forEach(function (h) { if (/sources/i.test(h.textContent)) srcHead = h; });
   if (!srcHead) return;
+  if (!document.getElementById('sources')) {
+    var anchor = document.createElement('span');
+    anchor.id = 'sources';
+    anchor.className = 'anchor';
+    srcHead.parentNode.insertBefore(anchor, srcHead);
+  }
   var el = srcHead.nextElementSibling, list = null;
   while (el && el.tagName !== 'H2') {
     if (el.tagName === 'OL') { list = el; break; }

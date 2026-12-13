@@ -5,44 +5,82 @@ title: Home
 {% assign days = site.days | sort: "date" | reverse %}
 {% assign latest = days.first %}
 {% assign src_n = 0 %}{% for d in days %}{% assign src_n = src_n | plus: d.sources %}{% endfor %}
-<section class="hero">
-  <div class="wrap">
-    <p class="eyebrow">Cross-domain disruption watch</p>
-    <h1>What broke, what was attacked,<br><em>and what it touched.</em></h1>
-    <p class="hero-sub">{{ site.tagline }}.</p>
-    <div class="stats">
-      <span><strong>{{ days | size }}</strong><em>reports</em></span>
-      <span><strong>{{ src_n }}</strong><em>cited sources</em></span>
-    </div>
+{% if latest %}
+{% assign c_mal = 0 %}{% assign c_sus = 0 %}{% assign c_ben = 0 %}{% assign c_unk = 0 %}
+{% for s in latest.stories %}
+  {% case s.cause_class %}
+    {% when "malicious" %}{% assign c_mal = c_mal | plus: 1 %}
+    {% when "suspected" %}{% assign c_sus = c_sus | plus: 1 %}
+    {% when "benign" %}{% assign c_ben = c_ben | plus: 1 %}
+    {% else %}{% assign c_unk = c_unk | plus: 1 %}
+  {% endcase %}
+{% endfor %}
+<section class="wrap front">
+  <article class="lead">
+    <p class="kicker"><span class="kicker-tag">Lead story</span> {{ latest.date | date: "%A, %b %-d" }}</p>
+    <h1 class="lead-hed"><a href="{{ latest.url | relative_url }}">{{ latest.headline | default: latest.title }}</a></h1>
+    {% if latest.deck != "" %}<p class="dek">{{ latest.deck }}</p>{% endif %}
+    <p class="byline">By the Disruption Desk <span aria-hidden="true">·</span> {{ latest.sources }} sources</p>
+    {% if latest.lede and latest.lede != "" %}<p class="lede">{{ latest.lede }}</p>{% endif %}
+    <a class="more" href="{{ latest.url | relative_url }}">Read the full edition &rarr;</a>
+  </article>
+  <aside class="glance" aria-label="This edition at a glance">
+    <h2 class="glance-h">At a glance</h2>
+    <dl>
+      <div><dt>{{ latest.stories.size }}</dt><dd>top stories today</dd></div>
+      <div><dt>{{ latest.sources }}</dt><dd>sources cited today</dd></div>
+      <div><dt>{{ days | size }}</dt><dd>editions, {{ src_n }} sources in all</dd></div>
+    </dl>
+    {% if latest.stories.size > 0 %}
+    <p class="glance-sub">Today’s top stories by cause</p>
+    <ul class="cause-key">
+      {% if c_mal > 0 %}<li class="cause cause-malicious">{{ c_mal }} confirmed malicious</li>{% endif %}
+      {% if c_sus > 0 %}<li class="cause cause-suspected">{{ c_sus }} suspected malicious</li>{% endif %}
+      {% if c_ben > 0 %}<li class="cause cause-benign">{{ c_ben }} non-malicious</li>{% endif %}
+      {% if c_unk > 0 %}<li class="cause cause-unknown">{{ c_unk }} unknown or other</li>{% endif %}
+    </ul>
+    {% endif %}
+    {% if latest.window != "" %}<p class="glance-note">Covers {{ latest.window }}.</p>{% endif %}
+  </aside>
+</section>
+
+{% if latest.stories.size > 0 %}
+<section class="wrap" id="top-stories">
+  <h2 class="rule-head"><span>Top stories</span><small>Ranked by impact, {{ latest.date | date: "%b %-d" }}</small></h2>
+  <div class="story-grid">
+    {% for s in latest.stories %}
+    <article class="story{% if forloop.first %} story-main{% endif %}">
+      <p class="story-sec"><span class="rank">{{ forloop.index }}</span>{{ s.section }}</p>
+      <h3><a href="{{ latest.url | relative_url }}">{{ s.title }}</a></h3>
+      <p class="story-dek">{{ s.deck }}</p>
+      <p class="cause cause-{{ s.cause_class }}">{{ s.cause }}</p>
+    </article>
+    {% endfor %}
   </div>
 </section>
-
-{% if latest %}
-<section class="wrap narrow">
-  <h2 class="section-h">Latest</h2>
-  <a class="card card-latest" href="{{ latest.url | relative_url }}">
-    <span class="card-type">{{ latest.date | date: "%a, %b %-d, %Y" }}{% if latest.kind == "baseline" %} · Baseline{% endif %}</span>
-    <h3 class="card-title">{{ latest.title }}</h3>
-    <p class="card-summary full">{{ latest.summary }}</p>
-    <span class="card-meta">{{ latest.sources }} sources · Read the report &rarr;</span>
-  </a>
-</section>
+{% endif %}
 {% endif %}
 
-<section class="wrap narrow" id="all">
-  <h2 class="section-h">Every day, newest first</h2>
-  <ol class="day-list">
-    {% for d in days %}
-    <li>
-      <a href="{{ d.url | relative_url }}">
-        <time datetime="{{ d.date | date: '%Y-%m-%d' }}"><b>{{ d.date | date: "%-d" }}</b>{{ d.date | date: "%b" }}<i>{{ d.date | date: "%a" }}</i></time>
-        <span class="dl-body">
-          <span class="dl-title">{{ d.title }}{% if d.kind == "baseline" %} <span class="pill">Baseline</span>{% endif %}</span>
-          <span class="dl-sum">{{ d.summary }}</span>
-          <span class="dl-meta">{{ d.sources }} sources</span>
-        </span>
-      </a>
-    </li>
+<section class="wrap" id="archive">
+  <h2 class="rule-head"><span>Earlier editions</span><small>Newest first</small></h2>
+  {% assign earlier = days | slice: 1, days.size %}
+  {% if earlier.size == 0 %}<p class="empty">Earlier editions appear here as each night’s report is added.</p>{% endif %}
+  <div class="editions">
+    {% for d in earlier %}
+    <article class="edition">
+      <time datetime="{{ d.date | date: '%Y-%m-%d' }}"><b>{{ d.date | date: "%-d" }}</b>{{ d.date | date: "%b" }}<i>{{ d.date | date: "%a" }}</i></time>
+      <div class="ed-body">
+        <p class="kicker"><span class="kicker-tag{% if d.kind == 'baseline' %} alt{% endif %}">{% if d.kind == "baseline" %}90-day baseline{% else %}Daily edition{% endif %}</span></p>
+        <h3><a href="{{ d.url | relative_url }}">{{ d.headline | default: d.title }}</a></h3>
+        {% if d.deck != "" %}<p class="dek small">{{ d.deck }}</p>{% endif %}
+        {% if d.stories.size > 0 %}
+        <ul class="also">
+          {% for s in d.stories limit: 3 %}<li>{{ s.title }}</li>{% endfor %}
+        </ul>
+        {% endif %}
+        <a class="more" href="{{ d.url | relative_url }}">Read the {{ d.date | date: "%b %-d" }} edition &rarr; <span>{{ d.sources }} sources</span></a>
+      </div>
+    </article>
     {% endfor %}
-  </ol>
+  </div>
 </section>
