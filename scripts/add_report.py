@@ -60,9 +60,13 @@ def main():
         window = plain(m.group(1)).split('. ')[0].split(', plus ')[0].rstrip('.')
         window = window[:1].upper() + window[1:]
     m_src = re.search(r'^## [^\n]*Sources[^\n]*$(.*?)(?=^## |\Z)', text, re.M | re.S)
-    sources = len(re.findall(r'^\d+\. .*\]\(https?://', m_src.group(1), re.M)) if m_src else 0
+    sources = len(re.findall(r'^\d+\.\s+\S', m_src.group(1), re.M)) if m_src else 0
     sections = [plain(h) for h in re.findall(r'^## (.+)$', text, re.M)]
 
+    if not title:
+        import datetime
+        d = datetime.date.fromisoformat(date)
+        title = f"Disruption Report, {d:%A %b} {d.day}, {d.year}"
     fm = ['---',
           f'title: {yaml_str(title or date)}',
           f'date: {date}',
