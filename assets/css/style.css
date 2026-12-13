@@ -200,3 +200,7 @@ a.cite:hover { text-decoration: underline; }
 .site-footer { border-top: 3px double var(--rule); margin-top: 40px; padding: 18px 0 30px; text-align: center; }
 .nameplate.small { font-size: 1.5rem; padding: 4px 0 8px; }
 .site-footer p { max-width: 640px; margin: 0 auto; font: 400 .8rem/1.5 var(--sans); color: var(--muted); }
+.nameplate, .lead-hed, .art-hed, .story h3, .edition h3, .report h3, .rule-head, .glance dt, .pg em, .lede::first-letter { font-variant-numeric: lining-nums; }
+@media (max-width: 560px) {
+  .sections-nav { gap: 4px 14px; font-size: .7rem; letter-spacing: .05em; }
+}
