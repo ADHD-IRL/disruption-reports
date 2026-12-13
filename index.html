@@ -1,0 +1,48 @@
+---
+layout: default
+title: Home
+---
+{% assign days = site.days | sort: "date" | reverse %}
+{% assign latest = days.first %}
+{% assign src_n = 0 %}{% for d in days %}{% assign src_n = src_n | plus: d.sources %}{% endfor %}
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Cross-domain disruption watch</p>
+    <h1>What broke, what was attacked,<br><em>and what it touched.</em></h1>
+    <p class="hero-sub">{{ site.tagline }}.</p>
+    <div class="stats">
+      <span><strong>{{ days | size }}</strong><em>reports</em></span>
+      <span><strong>{{ src_n }}</strong><em>cited sources</em></span>
+    </div>
+  </div>
+</section>
+
+{% if latest %}
+<section class="wrap narrow">
+  <h2 class="section-h">Latest</h2>
+  <a class="card card-latest" href="{{ latest.url | relative_url }}">
+    <span class="card-type">{{ latest.date | date: "%a, %b %-d, %Y" }}{% if latest.kind == "baseline" %} · Baseline{% endif %}</span>
+    <h3 class="card-title">{{ latest.title }}</h3>
+    <p class="card-summary full">{{ latest.summary }}</p>
+    <span class="card-meta">{{ latest.sources }} sources · Read the report &rarr;</span>
+  </a>
+</section>
+{% endif %}
+
+<section class="wrap narrow" id="all">
+  <h2 class="section-h">Every day, newest first</h2>
+  <ol class="day-list">
+    {% for d in days %}
+    <li>
+      <a href="{{ d.url | relative_url }}">
+        <time datetime="{{ d.date | date: '%Y-%m-%d' }}"><b>{{ d.date | date: "%-d" }}</b>{{ d.date | date: "%b" }}<i>{{ d.date | date: "%a" }}</i></time>
+        <span class="dl-body">
+          <span class="dl-title">{{ d.title }}{% if d.kind == "baseline" %} <span class="pill">Baseline</span>{% endif %}</span>
+          <span class="dl-sum">{{ d.summary }}</span>
+          <span class="dl-meta">{{ d.sources }} sources</span>
+        </span>
+      </a>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
