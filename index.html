@@ -17,7 +17,7 @@ title: Home
 {% endfor %}
 <section class="wrap front">
   <article class="lead">
-    <p class="kicker"><span class="kicker-tag">Lead story</span> {{ latest.date | date: "%A, %b %-d" }}</p>
+    <p class="kicker"><span class="kicker-tag">Lead story</span> {% if latest.kind == "update" %}Afternoon update, {% endif %}{{ latest.date | date: "%A, %b %-d" }}</p>
     <h1 class="lead-hed"><a href="{{ latest.url | relative_url }}">{{ latest.headline | default: latest.title }}</a></h1>
     {% if latest.deck != "" %}<p class="dek">{{ latest.deck }}</p>{% endif %}
     <p class="byline">By the Disruption Desk <span aria-hidden="true">·</span> {{ latest.sources }} sources</p>
@@ -27,12 +27,12 @@ title: Home
   <aside class="glance" aria-label="This edition at a glance">
     <h2 class="glance-h">At a glance</h2>
     <dl>
-      <div><dt>{{ latest.stories.size }}</dt><dd>top stories today</dd></div>
-      <div><dt>{{ latest.sources }}</dt><dd>sources cited today</dd></div>
+      <div><dt>{{ latest.stories.size }}</dt><dd>top stories in this edition</dd></div>
+      <div><dt>{{ latest.sources }}</dt><dd>sources cited</dd></div>
       <div><dt>{{ days | size }}</dt><dd>editions, {{ src_n }} sources in all</dd></div>
     </dl>
     {% if latest.stories.size > 0 %}
-    <p class="glance-sub">Today’s top stories by cause</p>
+    <p class="glance-sub">Top stories by cause</p>
     <ul class="cause-key">
       {% if c_mal > 0 %}<li class="cause cause-malicious">{{ c_mal }} confirmed malicious</li>{% endif %}
       {% if c_sus > 0 %}<li class="cause cause-suspected">{{ c_sus }} suspected malicious</li>{% endif %}
@@ -53,6 +53,7 @@ title: Home
       <p class="story-sec"><span class="rank">{{ forloop.index }}</span>{{ s.section }}</p>
       <h3><a href="{{ latest.url | relative_url }}">{{ s.title }}</a></h3>
       <p class="story-dek">{{ s.deck }}</p>
+      {% if s.terms.size > 0 %}<p class="story-terms"><span>Key terms</span> {{ s.terms | join: " · " }}</p>{% endif %}
       <p class="cause cause-{{ s.cause_class }}">{{ s.cause }}</p>
     </article>
     {% endfor %}
@@ -70,7 +71,7 @@ title: Home
     <article class="edition">
       <time datetime="{{ d.date | date: '%Y-%m-%d' }}"><b>{{ d.date | date: "%-d" }}</b>{{ d.date | date: "%b" }}<i>{{ d.date | date: "%a" }}</i></time>
       <div class="ed-body">
-        <p class="kicker"><span class="kicker-tag{% if d.kind == 'baseline' %} alt{% endif %}">{% if d.kind == "baseline" %}90-day baseline{% else %}Daily edition{% endif %}</span></p>
+        <p class="kicker"><span class="kicker-tag{% if d.kind == 'baseline' %} alt{% endif %}">{% include kind.html kind=d.kind %}</span></p>
         <h3><a href="{{ d.url | relative_url }}">{{ d.headline | default: d.title }}</a></h3>
         {% if d.deck != "" %}<p class="dek small">{{ d.deck }}</p>{% endif %}
         {% if d.stories.size > 0 %}
@@ -78,7 +79,7 @@ title: Home
           {% for s in d.stories limit: 3 %}<li>{{ s.title }}</li>{% endfor %}
         </ul>
         {% endif %}
-        <a class="more" href="{{ d.url | relative_url }}">Read the {{ d.date | date: "%b %-d" }} edition &rarr; <span>{{ d.sources }} sources</span></a>
+        <a class="more" href="{{ d.url | relative_url }}">Read the {{ d.date | date: "%b %-d" }} {% if d.kind == "update" %}update{% else %}edition{% endif %} &rarr; <span>{{ d.sources }} sources</span></a>
       </div>
     </article>
     {% endfor %}

@@ -204,3 +204,22 @@ a.cite:hover { text-decoration: underline; }
 @media (max-width: 560px) {
   .sections-nav { gap: 4px 14px; font-size: .7rem; letter-spacing: .05em; }
 }
+
+/* Plain-English help: dotted terms, their pop-up, Key terms list, glossary */
+dfn.term { font-style: inherit; border-bottom: 1.5px dotted var(--accent); cursor: help; }
+dfn.term:hover, dfn.term[aria-describedby] { color: var(--accent); }
+.term-pop { position: absolute; z-index: 50; padding: 12px 14px; background: var(--surface, var(--paper)); color: var(--ink);
+  border: 1px solid var(--rule); border-top: 3px solid var(--accent); box-shadow: 0 6px 24px rgba(0,0,0,.18);
+  font: 400 .9rem/1.5 var(--sans); }
+.term-pop b { display: block; margin-bottom: 2px; font-weight: 700; }
+.report ul.key-terms { list-style: none; padding: 0; margin: 0 0 1.5em; font: 400 .95rem/1.5 var(--sans);
+  border-top: 1px solid var(--line, var(--rule)); }
+.report ul.key-terms li { padding: 10px 0; border-bottom: 1px solid var(--line, var(--rule)); margin: 0; }
+.report ul.key-terms li strong { display: block; font-weight: 700; color: var(--ink); }
+.story-terms { margin: 6px 0 8px; font: 400 .8rem/1.45 var(--sans); color: var(--muted); }
+.story-terms span { font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: .7rem; margin-right: 4px; color: var(--ink); }
+.glossary { margin: 0; font-family: var(--sans); }
+.glossary dt { font: 700 1.05rem/1.3 var(--display, var(--serif)); margin: 18px 0 2px; padding-top: 14px; border-top: 1px solid var(--line, var(--rule)); scroll-margin-top: 12px; }
+.glossary dt:target { color: var(--accent); }
+.glossary .gl-exp { display: block; font: 400 .85rem/1.4 var(--sans); color: var(--muted); }
+.glossary dd { margin: 4px 0 0; font-size: .95rem; line-height: 1.55; }

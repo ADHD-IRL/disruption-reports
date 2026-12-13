@@ -13,8 +13,57 @@
     });
   }
 
+
+  // Plain-English definitions: tap or focus a dotted term to read it
+  var terms = document.querySelectorAll('dfn.term');
+  if (terms.length) {
+    var pop = document.createElement('div');
+    pop.className = 'term-pop';
+    pop.setAttribute('role', 'tooltip');
+    pop.id = 'term-pop';
+    pop.hidden = true;
+    document.body.appendChild(pop);
+    var openFor = null;
+    var hide = function () { pop.hidden = true; if (openFor) openFor.removeAttribute('aria-describedby'); openFor = null; };
+    var show = function (t) {
+      if (openFor === t) { hide(); return; }
+      pop.innerHTML = '';
+      var b = document.createElement('b'); b.textContent = t.textContent;
+      pop.appendChild(b);
+      pop.appendChild(document.createTextNode(' ' + t.getAttribute('data-def')));
+      pop.hidden = false;
+      var r = t.getBoundingClientRect();
+      var w = Math.min(320, document.documentElement.clientWidth - 24);
+      pop.style.width = w + 'px';
+      var left = Math.max(12, Math.min(r.left + window.scrollX, window.scrollX + document.documentElement.clientWidth - w - 12));
+      pop.style.left = left + 'px';
+      pop.style.top = (r.bottom + window.scrollY + 8) + 'px';
+      t.setAttribute('aria-describedby', 'term-pop');
+      openFor = t;
+    };
+    terms.forEach(function (t) {
+      t.setAttribute('role', 'button');
+      t.addEventListener('click', function (e) { e.stopPropagation(); show(t); });
+      t.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(t); }
+        if (e.key === 'Escape') hide();
+      });
+    });
+    document.addEventListener('click', function (e) { if (!pop.contains(e.target)) hide(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
+    window.addEventListener('resize', hide);
+  }
+
   var report = document.querySelector('.report');
   if (!report) return;
+
+  // The Key terms list gets its own look
+  var kt = document.getElementById('key-terms');
+  if (kt) {
+    for (var e = kt.nextElementSibling; e && e.tagName !== 'H2'; e = e.nextElementSibling) {
+      if (e.tagName === 'UL' || e.tagName === 'OL') e.classList.add('key-terms');
+    }
+  }
 
   // Tables scroll sideways inside their own box on small screens
   report.querySelectorAll('table').forEach(function (t) {

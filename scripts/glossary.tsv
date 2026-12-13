@@ -1,0 +1,134 @@
+# kind	match (alternatives separated by ;  prefix re: for a regex)	label	short (acronyms: what it stands for)	plain-English definition
+acr	SSA	SSA	Social Security Administration	The US agency that runs Social Security and holds the records states use to confirm a person's identity.
+acr	UI	UI	unemployment insurance	State programs that pay benefits to people who lost their jobs.
+acr	SSN	SSN	Social Security number	The nine-digit ID number the US government gives each person.
+acr	CISA	CISA	Cybersecurity and Infrastructure Security Agency	The US government agency that leads cyber defense for federal networks and helps protect power, water and other critical services.
+acr	KEV	KEV	Known Exploited Vulnerabilities list	CISA's public list of security flaws that attackers are already using. Federal agencies must fix listed flaws by a set deadline.
+term	re:CVE-\d{4}-\d+	CVE number	a public ID for one security flaw	A public tracking number for one specific security flaw, like CVE-2026-142748, so everyone can refer to the same problem.
+acr	GNSS	GNSS	satellite navigation such as GPS	Global Navigation Satellite System: GPS and similar systems that ships, planes and phones use to know where they are.
+acr	FAA	FAA	Federal Aviation Administration	The US agency that runs air traffic control and regulates flying.
+acr	USDA	USDA	US Department of Agriculture	The federal department for farming, food safety and rural programs.
+acr	OT	OT	operational technology	The computers and controllers that run physical equipment such as pumps, valves, power lines and factory machines.
+acr	ICS	ICS	industrial control systems	The computer systems that monitor and run industrial equipment in water plants, pipelines and factories.
+acr	PLC	PLC	programmable logic controller	A small rugged industrial computer that switches machinery on and off and controls processes.
+acr	IRGC	IRGC	Iran's Islamic Revolutionary Guard Corps	Iran's elite military force, which also runs much of its naval activity in the Persian Gulf.
+acr	USCYBERCOM	USCYBERCOM	US Cyber Command	The US military command for cyber operations.
+acr	UKMTO	UKMTO	UK Maritime Trade Operations	A British Royal Navy office that receives and shares reports of attacks on ships in the Middle East.
+acr	JMIC	JMIC	Joint Maritime Information Center	A multinational naval office that shares shipping security warnings for the Gulf region.
+acr	VLCC	VLCC	very large crude carrier, a supertanker	A supertanker that can carry about 2 million barrels of oil.
+acr	NSPM;NSPM-19	NSPM	National Security Presidential Memorandum	A formal directive from the President to federal agencies on a national security matter.
+term	HCP Terraform	HCP Terraform	HashiCorp's online service for managing cloud systems with code	HashiCorp's online service that companies use to build and change their cloud servers and settings automatically from code files.
+acr	SaaS	SaaS	software as a service	Software you use over the internet, run by the vendor, instead of installing it yourself.
+acr	MCP	MCP	Model Context Protocol	A standard way to connect AI assistants to outside tools and data.
+acr	PyPI	PyPI	Python Package Index	The main public library of add-on code for the Python programming language. Developers download from it automatically.
+acr	GTIG	GTIG	Google Threat Intelligence Group	Google's team that tracks hacking groups and their methods.
+acr	SEC	SEC	Securities and Exchange Commission	The US regulator for stock markets. Public companies must tell it about serious cyber incidents.
+term	8-K	8-K	a required public filing about a major company event	A report US public companies must file with the SEC within days of a major event. Item 1.05 is the section for serious cyber incidents.
+acr	PRC	PRC	People's Republic of China	China's official name, often used when describing government-linked hacking.
+acr	DPRK	DPRK	North Korea	The Democratic People's Republic of Korea, North Korea's official name.
+acr	ODNI	ODNI	Office of the Director of National Intelligence	The office that oversees all US intelligence agencies.
+acr	NGA	NGA	National Geospatial-Intelligence Agency	The US intelligence agency for satellite imagery and maps.
+acr	NCIC	NCIC	the FBI's National Crime Information Center	The FBI database police use to check warrants, stolen property and criminal records.
+acr	DMDC	DMDC	Defense Manpower Data Center	The Pentagon office that keeps personnel records for service members and their families.
+acr	ASD	ASD	Australian Signals Directorate	Australia's national cyber security and signals intelligence agency.
+acr	NUKIB	NUKIB	the Czech national cyber security agency	The Czech Republic's National Cyber and Information Security Agency.
+acr	NCSC	NCSC	National Cyber Security Centre	A national government cyber defense agency (the UK and New Zealand both have one).
+acr	BSI	BSI	Germany's Federal Office for Information Security	Germany's national cyber security agency.
+acr	BfV	BfV	Germany's domestic intelligence service	Germany's Federal Office for the Protection of the Constitution, which handles counterintelligence at home.
+acr	MAD	MAD	German military counterintelligence	Germany's Military Counterintelligence Service.
+acr	CERT-EU	CERT-EU	the cyber security team for EU institutions	The team that defends the European Union's own institutions against cyber attacks.
+acr	CSA	CSA	Cyber Security Agency of Singapore	Singapore's national cyber security agency.
+acr	CAAS	CAAS	Civil Aviation Authority of Singapore	Singapore's aviation regulator.
+acr	PDPC	PDPC	Singapore's Personal Data Protection Commission	Singapore's privacy regulator.
+acr	MAS	MAS	Monetary Authority of Singapore	Singapore's central bank and financial regulator.
+acr	FCA	FCA	the UK Financial Conduct Authority	The UK regulator for financial firms and markets.
+acr	PRA	PRA	the UK Prudential Regulation Authority	The Bank of England arm that supervises the safety of banks and insurers.
+acr	RBNZ	RBNZ	Reserve Bank of New Zealand	New Zealand's central bank.
+acr	NHS	NHS	National Health Service	The UK's public health system.
+acr	HHS	HHS	Department of Health and Human Services	The US federal health department.
+acr	DHS	DHS	Department of Homeland Security	The US federal department for border, disaster and infrastructure security.
+acr	DOL	DOL	Department of Labor	The US federal department that oversees unemployment programs, among others.
+acr	OIG	OIG	Office of Inspector General	An agency's internal watchdog office.
+acr	SLTT	SLTT	state, local, tribal and territorial governments	Shorthand for all US government below the federal level.
+acr	BOD	BOD	Binding Operational Directive	A mandatory order from CISA telling federal agencies to fix a security problem.
+acr	ATC	ATC	air traffic control	The service that guides planes safely on the ground and in the air.
+acr	LEO	LEO	low Earth orbit	The band of space a few hundred miles up where most communications and imaging satellites fly.
+acr	LNG	LNG	liquefied natural gas	Natural gas cooled to a liquid so it can be shipped by tanker.
+acr	IAEA	IAEA	International Atomic Energy Agency	The UN body that monitors nuclear programs and nuclear safety.
+acr	IMO	IMO	International Maritime Organization	The UN agency for shipping safety rules.
+acr	RCE	RCE	remote code execution	When an attacker can run their own commands on someone else's computer over the network. The most serious kind of flaw.
+acr	EDR	EDR	endpoint detection and response	Security software that watches company computers for signs of attack and can stop them.
+acr	BYOD	BYOD	bring your own device	Letting staff use personal phones or laptops for work.
+acr	VDI	VDI	virtual desktop infrastructure	Work computers that run on central servers and are viewed remotely, instead of on each person's machine.
+acr	PII	PII	personally identifiable information	Details that identify a person, such as name, address, birth date or ID numbers.
+acr	PHI	PHI	protected health information	Health records and medical details that US law requires to be kept private.
+acr	OSINT	OSINT	open-source intelligence	Information gathered from public sources such as news, websites and social media.
+acr	LLM	LLM	large language model	The kind of AI behind chatbots, trained on large amounts of text.
+acr	API	API	application programming interface	The connection point that lets one piece of software talk to another.
+acr	MFA	MFA	multi-factor authentication	A second sign-in check, such as a code on your phone, on top of a password.
+acr	IoC	IoC	indicator of compromise	A clue, such as a file or web address, that shows a system was hacked.
+acr	CI/CD;CI	CI	continuous integration, the automated system that builds and releases software	The automated pipeline a software company uses to build, test and release its code. Breaking into it can let attackers tamper with releases.
+acr	VCS	VCS	version control system	Where software code and its history are stored, such as GitHub.
+acr	SCCM	SCCM	Microsoft's tool for managing company computers	System Center Configuration Manager, used to push software and settings to every Windows computer in a company. Control of it gives wide control of the network.
+acr	LSASS	LSASS	the Windows process that holds sign-in secrets	The part of Windows that keeps sign-in credentials in memory. Attackers read it to steal passwords.
+acr	AMSI	AMSI	Windows Antimalware Scan Interface	A Windows feature that lets security tools inspect scripts before they run. Attackers switch it off to avoid detection.
+acr	ETW	ETW	Event Tracing for Windows	A Windows logging feature that security tools depend on. Attackers switch it off to hide.
+acr	PKINIT	PKINIT	certificate-based Windows sign-in	A way to sign in to a Windows network with a digital certificate instead of a password. Abused, it lets attackers pose as other users.
+acr	AD CS	AD CS	Active Directory Certificate Services	The Windows system that issues digital certificates used for sign-in inside a company network.
+acr	WinRM	WinRM	Windows Remote Management	A built-in Windows tool for running commands on other computers on the network.
+acr	NTLM	NTLM	an older Windows sign-in method	A legacy Windows sign-in protocol with known weaknesses that attackers abuse.
+acr	IIS	IIS	Microsoft's web server software	Internet Information Services, the software that runs many websites on Windows servers.
+acr	ASP.NET	ASP.NET	Microsoft's framework for building websites	Microsoft's software toolkit for building web applications that run on IIS.
+acr	CIO	CIO	chief information officer	The executive in charge of an organization's computer systems.
+acr	DR	DR	disaster recovery	Backup systems and plans for restoring service after a major failure.
+acr	NAS	NAS	network-attached storage	A storage box on a network that holds shared files and backups.
+acr	STS	STS	Security Token Service	The part of VMware's software that issues sign-in tokens. Its keys let anyone holding them sign in as an administrator.
+acr	BTC	BTC	bitcoin	The best-known cryptocurrency.
+acr	XMR	XMR	Monero	A cryptocurrency designed to hide who sent and received payments.
+acr	UTC	UTC	Coordinated Universal Time	The world standard time zone. US Central time is 6 hours behind it in winter.
+acr	IPO	IPO	initial public offering	A company's first sale of shares to the public on a stock exchange.
+term	PAN-OS	PAN-OS	the software that runs Palo Alto Networks firewalls	The operating system on Palo Alto Networks firewalls, which guard many company networks.
+term	BIG-IP	BIG-IP	F5's network traffic appliance	F5's widely used device that directs and protects traffic to company websites and apps.
+term	ESXi	ESXi	VMware software that runs many virtual servers on one machine	VMware's hypervisor. Ransomware gangs target it because one hit can take down dozens of servers.
+term	vCenter	vCenter	VMware's control console for virtual servers	The console that manages a company's VMware virtual servers. Control of it gives control of all of them.
+term	SD-WAN	SD-WAN	software that links a company's offices over the internet	Software-defined wide area network: a way companies connect branch offices securely over ordinary internet links.
+term	zero-day;0-day	zero-day	a flaw attackers use before a fix exists	A security flaw that attackers find and use before the software maker knows about it or has a fix.
+term	ransomware	ransomware	malware that locks or steals data for a ransom	Malicious software that locks an organization's files or systems, and often steals data, then demands payment to unlock or not leak it.
+term	bootkit	bootkit	malware hidden in a device's startup process	Malicious software that hides in the startup process of a device, so it loads before the operating system and survives restarts and many updates.
+term	firmware	firmware	software built into a device's hardware	The low-level software stored inside a device's hardware that starts it up and controls it.
+term	phishing	phishing	fake messages that trick people	Fake emails, texts or sites that trick people into giving up passwords or opening malicious files.
+term	account takeover	account takeover	a criminal getting into someone's real account	When a criminal gets into a real person's account, usually with stolen or guessed passwords, then changes details such as where payments go.
+term	software supply chain;supply chain attack;supply-chain	supply chain attack	attacking a vendor to reach its customers	Breaking into a widely used vendor or piece of software so the attack reaches every customer that relies on it.
+term	jamming	jamming	drowning out signals with radio noise	Blasting radio noise so GPS or other signals cannot be received, which can leave ships and planes unsure of their position.
+term	spoofing	spoofing	faking signals or identities	Sending fake signals or messages that look real, such as false GPS positions or a forged sender address.
+term	web shell	web shell	a hidden remote-control tool on a web server	A small malicious program planted on a web server that gives attackers a remote control panel for it.
+term	ViewState	ViewState	a hidden data field in Microsoft web pages	A hidden data field in ASP.NET web pages. With a site's stolen machine key, attackers can forge it to run their own code on the server.
+term	machine key;machineKey	machine key	the secret key an ASP.NET website uses to sign its data	The secret key an ASP.NET website uses to sign and protect its data. If it is stolen, attackers can forge trusted requests even after the flaw is patched.
+term	exfiltration;exfiltrate	exfiltration	secretly copying data out of a network	Secretly copying data out of a network to the attacker.
+term	wiper	wiper	malware that destroys data	Malicious software built to erase data permanently rather than hold it for ransom.
+term	infrastructure-as-code	infrastructure as code	managing systems through code files	Setting up and changing servers and cloud services through code files instead of by hand.
+term	control plane	control plane	the management layer of a system	The management layer that configures and controls a system, as opposed to the part that carries the actual work.
+term	edge appliance;edge device	edge device	a device at the border of a company network	A network device that sits between a company's network and the internet, such as a firewall or remote-access gateway. A favorite target because it is exposed to the internet.
+term	single point of failure	single point of failure	one part whose failure stops everything	One component whose failure brings down everything that depends on it.
+term	concentration risk	concentration risk	many organizations relying on one provider	The danger that comes from many organizations depending on the same vendor or system, so one failure hits all of them.
+term	tenant	tenant	one customer's space in a shared service	One customer's separate space inside a shared cloud service.
+term	state file	state file	Terraform's record of what it manages	The file in which Terraform records everything it manages. It can hold passwords and keys in plain text.
+term	OAuth	OAuth	a way to let one app use your account in another	A sign-in standard that issues digital passes (tokens) so one app can act on your account in another without your password. Stolen tokens give the same access.
+term	agentic	agentic AI	AI that takes actions on its own	AI that can plan and carry out multi-step tasks by itself, such as scanning for and exploiting flaws, rather than only answering questions.
+term	extortion	extortion	threatening harm unless paid	Threatening to leak or destroy data, or keep systems down, unless a payment is made.
+term	password spray	password spraying	trying a few common passwords on many accounts	Trying a few common passwords against many accounts at once, which avoids lockouts that repeated guesses on one account would trigger.
+term	failover	failover	switching to a backup system automatically	Automatically switching to a backup system when the main one fails.
+term	rollback	rollback	undoing a change	Undoing a change by returning to the previous working version.
+term	malware	malware	malicious software	Any software built to harm, spy on or take control of a computer.
+term	trojanized;trojan	trojanized	legitimate-looking software with hidden malware	Software that looks and works like the real thing but carries hidden malicious code.
+term	backdoor	backdoor	hidden access for attackers	A hidden way into a system that lets attackers come back whenever they want.
+term	implant	implant	malicious code left behind for long-term access	Malicious code attackers leave on a system to keep access over the long term.
+term	emergency directive	emergency directive	an urgent mandatory order to federal agencies	An urgent, mandatory order from CISA requiring federal agencies to act on a threat within days.
+term	end-of-life	end-of-life	no longer supported by its maker	Equipment or software the maker no longer fixes or updates, so new flaws stay open.
+term	hypervisor	hypervisor	software that runs many virtual computers on one machine	Software that runs many virtual computers on one physical server. Hitting it can take all of them down at once.
+term	blast radius;blast-radius	blast radius	how far damage spreads	How far the damage from one failure or breach can spread.
+term	memory-only;fileless	memory-only	malware that leaves no files on disk	Malicious code that runs only in a computer's working memory, leaving no files for security tools to find.
+term	Domain Admin	Domain Admin	the top administrator account in a Windows network	The most powerful administrator account in a Windows company network. Holding it means control of nearly every computer.
+term	signing key	signing key	a secret key that proves software is genuine	A secret key used to stamp software or data as genuine. If stolen, attackers can make malicious files look official.
+term	Traffic Separation Scheme	Traffic Separation Scheme	the official shipping lanes through a strait	The official inbound and outbound shipping lanes that ships must follow through a busy strait.
+term	patch;patched;patching	patch	a software fix	An update from the software maker that fixes a flaw.

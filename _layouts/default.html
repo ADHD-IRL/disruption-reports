@@ -21,7 +21,7 @@
     <div class="wrap">
       <div class="topline">
         <span class="tl-date">{{ ed_date | date: "%A, %B %-d, %Y" }}</span>
-        <span class="tl-ed">{% if page.kind == "baseline" %}90-day baseline{% else %}Daily edition{% endif %}</span>
+        <span class="tl-ed">{% if page.collection == "days" %}{% include kind.html kind=page.kind %}{% else %}{% include kind.html kind=latest_day.kind %}{% endif %}</span>
         <button class="theme-toggle" type="button" aria-label="Switch light or dark">
           <svg class="i-sun" viewBox="0 0 24 24" width="17" height="17"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
           <svg class="i-moon" viewBox="0 0 24 24" width="17" height="17"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
@@ -30,9 +30,10 @@
       <a class="nameplate" href="{{ '/' | relative_url }}">The Disruption Report</a>
       <p class="motto">{{ site.tagline }}</p>
       <nav class="sections-nav" aria-label="Sections">
-        <a href="{{ latest_day.url | relative_url }}"{% if page.url == latest_day.url %} aria-current="page"{% endif %}>Today’s edition</a>
+        <a href="{{ latest_day.url | relative_url }}"{% if page.url == latest_day.url %} aria-current="page"{% endif %}>Latest</a>
         <a href="{{ '/' | relative_url }}#top-stories">Top stories</a>
-        <a href="{{ '/' | relative_url }}#archive">Earlier editions</a>
+        <a href="{{ '/' | relative_url }}#archive">Archive</a>
+        <a href="{{ '/glossary/' | relative_url }}"{% if page.url == '/glossary/' %} aria-current="page"{% endif %}>Glossary</a>
         {% if page.collection == "days" %}<a href="#sources">Sources</a>{% endif %}
       </nav>
     </div>
