@@ -17,7 +17,7 @@ title: Home
 {% endfor %}
 <section class="wrap front">
   <article class="lead">
-    <p class="kicker"><span class="kicker-tag">Lead story</span> {% if latest.kind == "update" or latest.kind == "evening" %}{% include kind.html kind=latest.kind %}, {% endif %}{{ latest.date | date: "%A, %b %-d" }}</p>
+    <p class="kicker"><span class="kicker-tag">Lead story</span> {% if latest.kind != "daily" and latest.kind != "baseline" %}{% include kind.html kind=latest.kind %}, {% endif %}{{ latest.date | date: "%A, %b %-d" }}</p>
     <h1 class="lead-hed"><a href="{{ latest.url | relative_url }}">{{ latest.headline | default: latest.title }}</a></h1>
     {% if latest.deck != "" %}<p class="dek">{{ latest.deck }}</p>{% endif %}
     <p class="byline">By the Disruption Desk <span aria-hidden="true">·</span> {% if latest.posted %}{% include posted.html at=latest.posted %} <span aria-hidden="true">·</span> {% endif %}{{ latest.sources }} sources</p>
@@ -79,7 +79,7 @@ title: Home
           {% for s in d.stories limit: 3 %}<li>{{ s.title }}</li>{% endfor %}
         </ul>
         {% endif %}
-        <a class="more" href="{{ d.url | relative_url }}">Read the {{ d.date | date: "%b %-d" }} {% if d.kind == "update" or d.kind == "evening" %}update{% else %}edition{% endif %} &rarr; <span>{{ d.sources }} sources</span></a>
+        <a class="more" href="{{ d.url | relative_url }}">Read the {{ d.date | date: "%b %-d" }} {% if d.kind != "daily" and d.kind != "baseline" %}update{% else %}edition{% endif %} &rarr; <span>{{ d.sources }} sources</span></a>
       </div>
     </article>
     {% endfor %}
