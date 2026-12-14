@@ -9,7 +9,7 @@ layout: default
     <p class="kicker"><span class="kicker-tag">{% include kind.html kind=page.kind %}</span>{% if page.kind == "baseline" %} {{ page.title }}{% endif %}</p>
     <h1 class="art-hed">{{ page.headline | default: page.title }}</h1>
     {% if page.deck and page.deck != "" %}<p class="dek">{{ page.deck }}</p>{% endif %}
-    <p class="byline">By the Disruption Desk <span aria-hidden="true">·</span> <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %-d, %Y" }}</time></p>
+    <p class="byline">By the Disruption Desk <span aria-hidden="true">·</span> {% if page.posted %}{% include posted.html at=page.posted %}{% else %}<time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %-d, %Y" }}</time>{% endif %}</p>
     <ul class="art-facts">
       {% if page.window != "" %}<li><b>Window</b> {{ page.window }}</li>{% endif %}
       {% if page.stories.size > 0 %}<li><b>Top stories</b> {{ page.stories.size }}</li>{% endif %}

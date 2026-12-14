@@ -20,7 +20,7 @@ title: Home
     <p class="kicker"><span class="kicker-tag">Lead story</span> {% if latest.kind == "update" or latest.kind == "evening" %}{% include kind.html kind=latest.kind %}, {% endif %}{{ latest.date | date: "%A, %b %-d" }}</p>
     <h1 class="lead-hed"><a href="{{ latest.url | relative_url }}">{{ latest.headline | default: latest.title }}</a></h1>
     {% if latest.deck != "" %}<p class="dek">{{ latest.deck }}</p>{% endif %}
-    <p class="byline">By the Disruption Desk <span aria-hidden="true">·</span> {{ latest.sources }} sources</p>
+    <p class="byline">By the Disruption Desk <span aria-hidden="true">·</span> {% if latest.posted %}{% include posted.html at=latest.posted %} <span aria-hidden="true">·</span> {% endif %}{{ latest.sources }} sources</p>
     {% if latest.lede and latest.lede != "" %}<p class="lede">{{ latest.lede }}</p>{% endif %}
     <a class="more" href="{{ latest.url | relative_url }}">Read the full edition &rarr;</a>
   </article>
@@ -71,7 +71,7 @@ title: Home
     <article class="edition">
       <time datetime="{{ d.date | date: '%Y-%m-%d' }}"><b>{{ d.date | date: "%-d" }}</b>{{ d.date | date: "%b" }}<i>{{ d.date | date: "%a" }}</i></time>
       <div class="ed-body">
-        <p class="kicker"><span class="kicker-tag{% if d.kind == 'baseline' %} alt{% endif %}">{% include kind.html kind=d.kind %}</span></p>
+        <p class="kicker"><span class="kicker-tag{% if d.kind == 'baseline' %} alt{% endif %}">{% include kind.html kind=d.kind %}</span>{% if d.posted %}{% include posted.html at=d.posted %}{% endif %}</p>
         <h3><a href="{{ d.url | relative_url }}">{{ d.headline | default: d.title }}</a></h3>
         {% if d.deck != "" %}<p class="dek small">{{ d.deck }}</p>{% endif %}
         {% if d.stories.size > 0 %}

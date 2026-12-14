@@ -1,0 +1,1 @@
+{% if include.at %}<time class="posted" datetime="{{ include.at | date_to_xmlschema }}">{{ include.label | default: "Posted" }} {{ include.at | date: "%a, %b %-d, %Y, %-I:%M %p" }} CT</time>{% endif %}

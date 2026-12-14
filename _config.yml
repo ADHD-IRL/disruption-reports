@@ -9,6 +9,7 @@ kramdown:
   auto_ids: true
   hard_wrap: false
 permalink: pretty
+timezone: America/Chicago
 excerpt_separator: ""
 future: true
 

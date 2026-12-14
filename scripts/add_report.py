@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Turn one exported report (Markdown) into a day page for the site.
 
-Usage: python3 -I add_report.py RAW.md SITE_DIR DATE[-suffix] [--baseline | --kind update|evening] [--time 'HH:MM:SS -0600'] [--no-lead]
+Usage: python3 -I add_report.py RAW.md SITE_DIR DATE[-suffix] [--baseline | --kind update|evening] [--time 'HH:MM:SS -0600'] [--no-lead] [--posted 'YYYY-MM-DD HH:MM:SS -0600']
 
 DATE is YYYY-MM-DD. The page is written to SITE_DIR/_days/DATE.md.
 The report's own H1 becomes the page title and the byline line under it is
@@ -275,7 +275,7 @@ def guess_section(title, text):
 def main():
     argv = sys.argv[1:]
     opts = {}
-    for flag in ('--kind', '--time'):
+    for flag in ('--kind', '--time', '--posted'):
         if flag in argv:
             i = argv.index(flag)
             opts[flag] = argv[i + 1]
@@ -287,6 +287,11 @@ def main():
         sys.exit('DATE must be YYYY-MM-DD, optionally with a suffix such as -update')
     date = slug[:10]
     stamp = f"{date} {opts['--time']}" if '--time' in opts else date
+    if '--posted' in opts:
+        posted = opts['--posted']
+    else:
+        from zoneinfo import ZoneInfo
+        posted = datetime.datetime.now(ZoneInfo('America/Chicago')).strftime('%Y-%m-%d %H:%M:%S %z')
     lines = raw.read_text(encoding='utf-8').splitlines()
 
     title = None
@@ -345,6 +350,7 @@ def main():
     fm = ['---',
           f'title: {yaml_str(title)}',
           f'date: {stamp}',
+          f'posted: {posted}',
           f'kind: {kind}',
           f'headline: {yaml_str(typeset(headline))}',
           f'deck: {yaml_str(typeset(deck))}',

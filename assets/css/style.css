@@ -223,3 +223,7 @@ dfn.term:hover, dfn.term[aria-describedby] { color: var(--accent); }
 .glossary dt:target { color: var(--accent); }
 .glossary .gl-exp { display: block; font: 400 .85rem/1.4 var(--sans); color: var(--muted); }
 .glossary dd { margin: 4px 0 0; font-size: .95rem; line-height: 1.55; }
+
+/* Posted time */
+.posted { white-space: normal; }
+.edition .kicker .posted { color: var(--muted); }
