@@ -72,7 +72,7 @@
     t.parentNode.insertBefore(box, t);
     box.appendChild(t);
     var cols = t.rows[0] ? t.rows[0].cells.length : 0;
-    if (cols >= 5) t.classList.add('wide');
+    if (cols >= 4) t.classList.add('wide');
     if (cols >= 3) {
       var hint = document.createElement('p');
       hint.className = 'scroll-hint';

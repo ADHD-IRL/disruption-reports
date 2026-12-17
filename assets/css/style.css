@@ -177,7 +177,7 @@ a.cite:hover { text-decoration: underline; }
 
 .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 16px 0 4px; border-top: 2px solid var(--rule); border-bottom: 1px solid var(--rule); }
 .report table { border-collapse: collapse; width: 100%; font: 400 .86rem/1.45 var(--sans); }
-.report table.wide { min-width: 680px; }
+.report table.wide { min-width: 640px; }
 .report th { text-align: left; font-weight: 700; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; padding: 8px 10px; border-bottom: 1px solid var(--rule); }
 .report td { padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .report tr:last-child td { border-bottom: none; }
