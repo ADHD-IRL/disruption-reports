@@ -73,12 +73,33 @@
     box.appendChild(t);
     var cols = t.rows[0] ? t.rows[0].cells.length : 0;
     if (cols >= 4) t.classList.add('wide');
-    if (cols >= 3) {
-      var hint = document.createElement('p');
-      hint.className = 'scroll-hint';
-      hint.textContent = 'Swipe the table sideways to see every column.';
-      box.parentNode.insertBefore(hint, box.nextSibling);
-    }
+    // On phones, each row becomes a card with its column names as labels
+    var labels = t.rows[0] ? Array.prototype.map.call(t.rows[0].cells, function (c) { return c.textContent.trim(); }) : [];
+    if (cols >= 3) t.classList.add('stack');
+    Array.prototype.forEach.call(t.rows, function (r, ri) {
+      if (ri === 0) return;
+      Array.prototype.forEach.call(r.cells, function (c, ci) {
+        if (labels[ci]) c.setAttribute('data-label', labels[ci]);
+        if (/^signal$/i.test(labels[ci] || '')) {
+          var v = c.textContent.trim().toLowerCase();
+          if (/^mild warning/.test(v)) c.classList.add('sig-mild');
+          else if (/^warning/.test(v)) c.classList.add('sig-warn');
+          else if (/^reassuring/.test(v)) c.classList.add('sig-ok');
+        }
+      });
+    });
+  });
+
+  // The notes before the first section read as a quiet box
+  for (var n = report.firstElementChild; n && n.tagName !== 'H2'; n = n.nextElementSibling) {
+    if (n.tagName === 'P') n.classList.add('report-note');
+  }
+
+  // In numbered lists, a bold lead that ends a sentence gets its own line
+  report.querySelectorAll('ol:not(.sources) > li > strong:first-child').forEach(function (b) {
+    var prev = b.previousSibling;
+    if (prev && prev.nodeType === 3 && prev.nodeValue.trim()) return;
+    if (/[.:]$/.test(b.textContent.trim())) b.classList.add('lead');
   });
 
   // "On this page" from the section headings

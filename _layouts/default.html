@@ -47,6 +47,6 @@
       <p>{{ site.days | size }} {% if site.days.size == 1 %}edition{% else %}editions{% endif %}. Compiled from public reporting; every claim carries a numbered source. Causes are marked confirmed malicious, suspected malicious, non-malicious or unknown, and can change as attribution firms up.</p>
     </div>
   </footer>
-  <script src="{{ '/assets/js/site.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 </body>
 </html>
