@@ -246,7 +246,7 @@ dfn.term:hover, dfn.term[aria-describedby] { color: var(--accent); }
   .report table.stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .report table.stack tr { padding: 14px 0; border-bottom: 1px solid var(--line); }
   .report table.stack tr:last-child { border-bottom: none; }
-  .report table.stack td { border: none; padding: 3px 0; display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: 10px; }
+  .report table.stack td { border: none; padding: 3px 0; display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 12px; align-items: baseline; }
   .report table.stack td::before { content: attr(data-label); font: 700 .7rem/1.9 var(--sans); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
   .report table.stack td:first-child { display: block; padding-bottom: 6px; font: 700 1.05rem/1.35 var(--display); color: var(--ink); }
   .report table.stack td:first-child::before { content: none; }
