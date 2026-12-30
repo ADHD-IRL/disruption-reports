@@ -3,6 +3,7 @@ layout: default
 ---
 {% assign days = site.days | sort: "date" %}
 {% for d in days %}{% if d.url == page.url %}{% assign idx = forloop.index0 %}{% endif %}{% endfor %}
+{% assign day_name = page.path | split: "/" | last | remove: ".md" %}
 {% assign prev_i = idx | minus: 1 %}{% assign next_i = idx | plus: 1 %}
 <article class="wrap article">
   <header class="art-head">
@@ -16,7 +17,9 @@ layout: default
       {% if page.terms > 0 %}<li><b>Terms explained</b> <a href="#key-terms">{{ page.terms }}</a></li>{% endif %}
       <li><b>Sources</b> {{ page.sources }}</li>
     </ul>
+    {% if page.pdf %}{% assign pdf_name = day_name | prepend: "disruption-report-" | append: ".pdf" %}<p class="art-actions"><a class="btn-pdf" href="{{ '/assets/pdf/' | append: pdf_name | relative_url }}" download="{{ pdf_name }}" type="application/pdf"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download PDF</a></p>{% endif %}
   </header>
+  {% if page.findings_map %}{% capture fm_inc %}findings/{{ day_name }}.html{% endcapture %}{% include {{ fm_inc }} %}{% endif %}
   <details class="toc" id="toc" open><summary>In this edition</summary><ol></ol></details>
   <div class="report">
     {{ content }}
@@ -26,3 +29,4 @@ layout: default
     {% if next_i < days.size %}{% assign n = days[next_i] %}<a class="pg next" href="{{ n.url | relative_url }}"><small>Later edition &rarr;</small><span>{{ n.date | date: "%a, %b %-d" }}</span><em>{{ n.headline | default: n.title }}</em></a>{% endif %}
   </nav>
 </article>
+<a class="to-top" href="#main" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Top</span></a>

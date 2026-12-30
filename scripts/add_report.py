@@ -365,6 +365,7 @@ def main():
         fm.insert(4, 'lead: false')
     for s in stories:
         fm.append(f'  - title: {yaml_str(s["title"])}')
+        fm.append('    places: []  # ISO alpha-3 codes or HORMUZ; used by the findings map')
         for k in ('section', 'cause', 'cause_class', 'deck'):
             fm.append(f'    {k}: {yaml_str(s[k])}')
         fm.append('    terms: [' + ', '.join(yaml_str(t) for t in s['terms']) + ']')
@@ -373,6 +374,8 @@ def main():
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text('\n'.join(fm) + '\n{% raw %}\n' + text + '{% endraw %}\n', encoding='utf-8')
     print(f'{out}: {headline!r} | {len(stories)} stories, {sources} sources, {len(sections)} sections, {n_terms} terms explained')
+    print('Next: fill each story\'s places, then run python3 -I scripts/finish_edition.py . ' + slug +
+          ' to add the findings map and the PDF.')
 
 
 if __name__ == '__main__':

@@ -14,6 +14,20 @@
   }
 
 
+  // Floating back to top button on day pages
+  var toTop = document.querySelector('.to-top');
+  if (toTop) {
+    var onScroll = function () { toTop.hidden = window.scrollY < 700; };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    toTop.addEventListener('click', function (e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      var h = document.querySelector('.art-hed');
+      if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+    });
+  }
+
   // Plain-English definitions: tap or focus a dotted term to read it
   var terms = document.querySelectorAll('dfn.term');
   if (terms.length) {
