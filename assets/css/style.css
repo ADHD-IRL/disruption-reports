@@ -292,7 +292,7 @@ dfn.term:hover, dfn.term[aria-describedby] { color: var(--accent); }
 .fs-bars i.on { background: var(--ink); border-color: var(--ink); }
 .fm-map, .fm-close { margin: 0 0 10px; }
 .fm-svg { display: block; width: 100%; height: auto; }
-.fm-close .fm-svg { max-height: 70vh; }
+.fm-close .fm-svg { max-height: 360px; width: auto; max-width: 100%; margin: 0 auto; }
 .fm-close figcaption { font: 600 .78rem/1.2 var(--sans); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin: 8px 0 4px; }
 .fm-countries { stroke: var(--map-edge); }
 .fm-c.fm-land { fill: var(--lv0); }

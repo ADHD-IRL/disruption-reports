@@ -132,6 +132,11 @@ def numeric(a3):
     return c.numeric if c else None
 
 
+def country_label(gid, fallback):
+    c = pycountry.countries.get(numeric=gid)
+    return place_name(c.alpha_3) if c else fallback
+
+
 def place_name(a3):
     if a3 in POINTS:
         return POINTS[a3][0]
@@ -301,7 +306,7 @@ def build(repo, slug, built):
     for gid, c in world.items():
         lv = country_level.get(gid, 0)
         cls = f"fm-c fm-lv{lv}" if lv else "fm-c fm-land"
-        title = f"<title>{esc(c['name'])}: {LEVELS[lv]}</title>" if lv else ""
+        title = f"<title>{esc(country_label(gid, c['name']))}: {LEVELS[lv]}</title>" if lv else ""
         paths.append(f'<path class="{cls}" fill="{FILL[lv]}" d="{path_d(c["polys"])}">{title}</path>')
 
     def items_for(bbox=None):
@@ -352,7 +357,7 @@ def build(repo, slug, built):
                 continue
             lv = country_level.get(gid, 0)
             cls = f"fm-c fm-lv{lv}" if lv else "fm-c fm-land"
-            title = f"<title>{esc(c['name'])}: {LEVELS[lv]}</title>" if lv else ""
+            title = f"<title>{esc(country_label(gid, c['name']))}: {LEVELS[lv]}</title>" if lv else ""
             cpaths.append(f'<path class="{cls}" fill="{FILL[lv]}" d="{path_d(c["polys"], fine=True)}">{title}</path>')
         cid = f"fm-{slug}-{len(closeups)}"
         closeups.append(
