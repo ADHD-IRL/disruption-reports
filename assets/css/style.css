@@ -339,3 +339,7 @@ dfn.term:hover, dfn.term[aria-describedby] { color: var(--accent); }
   a { color: #111; }
   .sources a { word-break: break-all; }
 }
+
+/* Archive: a divider where the year changes */
+.year-break { display: flex; align-items: center; gap: 12px; margin: 26px 0 0; font: 700 .8rem/1 var(--sans); letter-spacing: .12em; color: var(--muted); }
+.year-break::before, .year-break::after { content: ""; flex: 1; border-top: 1px solid var(--rule); }

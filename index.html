@@ -67,7 +67,9 @@ title: Home
   {% assign earlier = days | where_exp: "d", "d.url != latest.url" %}
   {% if earlier.size == 0 %}<p class="empty">Earlier editions appear here as each night’s report is added.</p>{% endif %}
   <div class="editions">
+    {% assign cur_year = latest.date | date: "%Y" %}
     {% for d in earlier %}
+    {% assign d_year = d.date | date: "%Y" %}{% if d_year != cur_year %}<h3 class="year-break"><span>{{ d_year }}</span></h3>{% assign cur_year = d_year %}{% endif %}
     <article class="edition">
       <time datetime="{{ d.date | date: '%Y-%m-%d' }}"><b>{{ d.date | date: "%-d" }}</b>{{ d.date | date: "%b" }}<i>{{ d.date | date: "%a" }}</i></time>
       <div class="ed-body">
